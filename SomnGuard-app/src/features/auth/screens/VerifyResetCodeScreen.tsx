@@ -13,7 +13,7 @@ export default function VerifyResetCodeScreen() {
   const { email } = useLocalSearchParams<{ email?: string }>();
   const recoveryEmail = String(email ?? '').trim().toLowerCase();
   const [code, setCode] = useState<string[]>(Array(6).fill(''));
-  const codeInputs = useRef<Array<TextInput | null>>([]);
+  const codeInputs = useRef<(TextInput | null)[]>([]);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { theme } = useAppTheme();

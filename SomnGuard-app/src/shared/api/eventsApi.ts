@@ -1,4 +1,4 @@
-import { API_BASE_URL, ApiError, apiFetch, tokenStore } from '@/shared/api/client';
+import { API_BASE_URL, ApiError, apiFetch, setTokens, tokenStore } from '@/shared/api/client';
 
 // Contratos reales del backend (v3/api-docs - event-query-controller)
 export type EventTypeRef = {
@@ -132,7 +132,6 @@ async function tryRefreshAccessToken(): Promise<boolean> {
       const newAccess = data.accessToken ?? data.access_token ?? null;
       const newRefresh = data.refreshToken ?? data.refresh_token ?? refreshToken;
       if (!newAccess) return false;
-      const { setTokens } = await import('@/shared/api/client');
       setTokens(newAccess, newRefresh);
       return true;
     } finally {

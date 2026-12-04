@@ -20,7 +20,6 @@ export default function RegisterScreen() {
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [termsError, setTermsError] = useState('');
   const [termsModalVisible, setTermsModalVisible] = useState(false);
-  const [termsAcceptedInModal, setTermsAcceptedInModal] = useState(false);
 
   const { form, errors, isSubmitting, updateField, submit, passwordStrength } = useRegisterForm(() => {
     router.push('/(auth)/verify-email' as any);
@@ -121,7 +120,7 @@ export default function RegisterScreen() {
               <Text style={styles.modalText}>Podremos actualizar estos términos e informaremos los cambios relevantes en el portal. Se rigen por las leyes de la República de Colombia. Contacto y datos del responsable: ver la Política de Privacidad.</Text>
             </ScrollView>
             <View style={styles.modalFooter}>
-              <Pressable style={styles.modalAcceptButton} onPress={() => { setAcceptedTerms(true); setTermsAcceptedInModal(true); setTermsModalVisible(false); }}>
+              <Pressable style={styles.modalAcceptButton} onPress={() => { setAcceptedTerms(true); setTermsModalVisible(false); }}>
                 <Text style={styles.modalAcceptButtonText}>Acepto los términos y condiciones</Text>
               </Pressable>
             </View>

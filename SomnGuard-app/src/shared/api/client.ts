@@ -65,7 +65,7 @@ function isNetworkErrorMessage(msg: string): boolean {
 
 function sanitizeErrorMessage(message: string): string {
   // Nunca exponer URL, IP o path :8080 al usuario
-  if (!message) return SERVER_ERROR_MESSAGE;
+  if (!message || /^\s*(?:<!doctype\s+html|<html\b)/i.test(message)) return SERVER_ERROR_MESSAGE;
   if (isNetworkErrorMessage(message) || message.includes('://') || message.includes(':8080') || message.includes(API_BASE_URL) || message.includes('/api/v1/')) {
     return CONNECTION_ERROR_MESSAGE;
   }
