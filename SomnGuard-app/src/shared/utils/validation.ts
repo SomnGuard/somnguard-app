@@ -1,6 +1,6 @@
 export const isValidEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
-// Dominios de proveedores de correo conocidos. Evita dominios inventados tipo @asdasdas.com
+// Known email provider domains. Avoid invented domains such as @asdasdas.com.
 export const ALLOWED_EMAIL_DOMAINS = [
   'gmail.com',
   'googlemail.com',
@@ -34,23 +34,23 @@ export const hasMaxLength = (value: string, max: number): boolean => value.trim(
 export const onlyDigits = (value: string): string => value.replace(/\D/g, '');
 export const isValidColombianPhone = (value: string): boolean => /^\d{10}$/.test(onlyDigits(value));
 
-// Nombres: 2-25 caracteres (sin contar espacios al inicio/fin)
+// Names: 2–25 characters, excluding leading and trailing spaces.
 export const isValidNameLength = (value: string): boolean => {
   const len = value.trim().length;
   return len >= 2 && len <= 25;
 };
 
-// Nombres: solo letras (incluye tildes, ñ, ü) y espacios simples entre palabras.
-// Sin números, símbolos ni caracteres especiales.
+// Names: letters only (including accented letters) and single spaces between words.
+// Numbers, symbols, and special characters are not allowed.
 const NAME_CHARS = 'A-Za-zÁÉÍÓÚáéíóúÑñÜü';
 export const isValidName = (value: string): boolean =>
   new RegExp(`^[${NAME_CHARS}]+(?: [${NAME_CHARS}]+)*$`).test(value.trim());
 
-// Limpieza en vivo: elimina dígitos y símbolos, conserva letras y espacios.
+// Live cleanup: remove digits and symbols while keeping letters and spaces.
 export const onlyNameChars = (value: string): string =>
   value.replace(new RegExp(`[^${NAME_CHARS} ]`, 'g'), '');
 
-// Contraseña segura: min 8, mayúscula, minúscula, número, símbolo, sin espacios
+// Strong password: at least 8 characters, uppercase and lowercase letters, a number, and a symbol; no spaces.
 export const hasUppercase = (v: string) => /[A-Z]/.test(v);
 export const hasLowercase = (v: string) => /[a-z]/.test(v);
 export const hasNumber = (v: string) => /\d/.test(v);
@@ -70,7 +70,7 @@ export function getPasswordStrength(password: string): { level: PasswordStrength
   if (hasLowercase(password)) score++;
   if (hasNumber(password)) score++;
   if (hasSymbol(password)) score++;
-  // sin espacios no suma, pero si tiene espacio penaliza
+  // No spaces do not add points, but spaces incur a penalty.
   if (!hasNoSpaces(password)) score = Math.max(0, score - 2);
   if (score <= 2) return { level: 'weak', score };
   if (score === 3) return { level: 'medium', score };
