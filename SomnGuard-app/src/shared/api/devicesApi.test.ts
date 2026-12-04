@@ -7,7 +7,9 @@ jest.mock('@/shared/api/client', () => ({ apiFetch: jest.fn() }));
 const fetchApi = jest.mocked(apiFetch);
 
 describe('devicesApi', () => {
-  beforeEach(() => fetchApi.mockReset());
+  beforeEach(() => {
+    fetchApi.mockReset();
+  });
 
   it('normalizes snake_case device fields from a paged response', async () => {
     fetchApi.mockResolvedValue({

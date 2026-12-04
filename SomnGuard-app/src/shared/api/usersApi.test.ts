@@ -7,7 +7,9 @@ jest.mock('@/shared/api/client', () => ({ apiFetch: jest.fn() }));
 const fetchApi = jest.mocked(apiFetch);
 
 describe('usersApi', () => {
-  beforeEach(() => fetchApi.mockReset());
+  beforeEach(() => {
+    fetchApi.mockReset();
+  });
 
   it('normalizes backend user fields returned in snake_case', async () => {
     fetchApi.mockResolvedValue({
