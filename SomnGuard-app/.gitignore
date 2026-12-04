@@ -1,8 +1,8 @@
 
-# Env - URL backend y secretos (ver .env.example)
+# Local environment files; keep the safe example tracked.
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Expo Continuous Native Generation: Android/iOS projects are recreated from app config and plugins.
 /android/
