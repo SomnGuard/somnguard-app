@@ -62,8 +62,9 @@
   },
   "private": true,
   "overrides": {
-    "decode-uri-component": "0.5.0",
+    "decode-uri-component": "0.5.1",
     "uuid": "11.1.1",
-    "node-forge": "github:matthewscottconroy/forge#db05494"
+    "node-forge": "github:matthewscottconroy/forge#db05494",
+    "cross-spawn": "7.1.0"
   }
 }
