@@ -1,4 +1,4 @@
-import { apiFetch, setTokens, clearTokens } from '@/shared/api/client';
+import { apiFetch, setTokens, clearTokens, tokenStore } from '@/shared/api/client';
 
 export type BackendLoginResponse = {
   access_token?: string;
@@ -64,7 +64,6 @@ export const authApi = {
 
   async logout(): Promise<void> {
     try {
-      const { tokenStore } = await import('@/shared/api/client');
       if (tokenStore.refreshToken) {
         await apiFetch('/api/v1/auth/logout', {
           method: 'POST',

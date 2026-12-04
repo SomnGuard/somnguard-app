@@ -13,7 +13,7 @@ export default function VerifyEmailScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const [token, setToken] = useState<string[]>(Array(6).fill(''));
-  const tokenInputs = useRef<Array<TextInput | null>>([]);
+  const tokenInputs = useRef<(TextInput | null)[]>([]);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);

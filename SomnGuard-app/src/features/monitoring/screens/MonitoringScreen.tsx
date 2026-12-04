@@ -274,6 +274,7 @@ export default function MonitoringScreen() {
           disabled={isBusy}
         />
         <Pressable
+          testID="detection-toggle"
           accessibilityRole="button"
           accessibilityState={{ disabled: !hasDevice || isUpdatingDetection }}
           disabled={!hasDevice || isUpdatingDetection}
@@ -292,7 +293,7 @@ export default function MonitoringScreen() {
       <View style={styles.dailyCard}>
         <View style={styles.dailyHeader}>
           <Text style={styles.dailyTitle}>{t('monitoring.dailyAlerts')}</Text>
-          <Pressable accessibilityRole="button" onPress={() => void loadDailyEvents()} style={styles.refreshButton}>
+          <Pressable testID="daily-refresh" accessibilityRole="button" onPress={() => void loadDailyEvents()} style={styles.refreshButton}>
             <Ionicons name="refresh-outline" size={21} color={theme.colors.accent} />
           </Pressable>
         </View>
