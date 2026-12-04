@@ -30,13 +30,13 @@ export default function SecurityScreen() {
   const { theme } = useAppTheme();
   const styles = createStyles(theme);
 
-  // Cargar email actual desde API
+  // Load the current email from the API
   useEffect(() => {
     profileService.fetchProfile().then((u) => setCurrentEmail(u.email)).catch(() => {});
   }, []);
 
   async function handleChangeEmail() {
-    // Validar nuevo correo
+    // Validate the new email
     if (!newEmail.trim()) {
       setEmailError(t('auth.errors.emailRequired') || t('security.errors.emailChangeRequired'));
       return;
@@ -49,7 +49,7 @@ export default function SecurityScreen() {
       setEmailError(t('auth.errors.invalidEmailDomain'));
       return;
     }
-    // Validar contraseñas
+    // Validate passwords
     if (!currentPassword.trim()) {
       setPasswordError(t('security.errors.currentPasswordRequired') || 'Ingresa tu contraseña actual');
       return;
@@ -62,7 +62,7 @@ export default function SecurityScreen() {
       setPasswordError(t('auth.errors.passwordsMismatch') || 'Las contraseñas no coinciden');
       return;
     }
-    // Validar que la contraseña sea correcta en backend ANTES de abrir el modal
+    // Validate the password with the backend BEFORE opening the modal
     // POST /api/v1/auth/verify-password con la seguridad actual de la API
     setEmailError(undefined);
     setPasswordError(undefined);
@@ -81,7 +81,7 @@ export default function SecurityScreen() {
     } finally {
       setIsChangingEmail(false);
     }
-    // Contraseña correcta y coincidente -> mostrar modal de confirmación
+    // Correct and matching password -> show the confirmation modal
     setShowEmailConfirm(true);
   }
 
@@ -90,7 +90,7 @@ export default function SecurityScreen() {
     try {
       setIsChangingEmail(true);
       setEmailError(undefined);
-      // La contraseña ya fue validada antes de abrir el modal; solo se envía el cambio
+      // The password was already validated before opening the modal; only submit the change
       await profileService.changeEmail(newEmail.trim());
       setShowEmailSuccess(true);
     } catch (error) {
@@ -168,7 +168,7 @@ export default function SecurityScreen() {
             text: t('common.confirm'),
             onPress: () => {
               setShowEmailSuccess(false);
-              router.push({ pathname: '/(tabs)/profile/verificar-correo' as any, params: { email: newEmail.trim().toLowerCase() } });
+              router.push({ pathname: '/(tabs)/profile/verify-email' as any, params: { email: newEmail.trim().toLowerCase() } });
             },
           },
         ]}

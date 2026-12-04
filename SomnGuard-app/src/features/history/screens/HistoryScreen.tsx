@@ -238,7 +238,7 @@ export default function HistoryScreen() {
 
         const pages = total === 0 ? 0 : Math.max(1, Math.ceil(total / PAGE_SIZE));
         if (t > pages && pages > 0) {
-          // La página quedó fuera de rango (datos reducidos): reintentar en la última.
+          // The page is out of range (reduced data); retry on the last page.
           setPage(pages);
           return run(pages);
         }
@@ -354,7 +354,7 @@ export default function HistoryScreen() {
   // Validación local: pasado y presente, nada de futuro.
   // - Formato inválido o día futuro -> borde de error y se omite del query.
   // - Rango inválido (desde > hasta) -> mensaje inline; el query igual se envía
-  //   y el backend responde vacío/400 (mapeado a noResults).
+  //   and the backend returns empty/400 (mapped to noResults).
   const fromInvalid = fromDate.trim() !== '' && (!parseDateInput(fromDate) || isFutureDay(fromDate));
   const toInvalid = toDate.trim() !== '' && (!parseDateInput(toDate) || isFutureDay(toDate));
   const fromFuture = fromDate.trim() !== '' && isFutureDay(fromDate);
@@ -568,7 +568,7 @@ export default function HistoryScreen() {
     );
   }
 
-  // ---------- Lista (vista #home del diseño) ----------
+  // ---------- List (design #home view) ----------
   return (
     <Screen contentStyle={styles.screen} scrollRef={scrollRef}>
       <View style={styles.head}>
@@ -683,7 +683,7 @@ export default function HistoryScreen() {
             <Ionicons name="phone-portrait-outline" size={64} color={theme.colors.textMuted} />
             <Text style={styles.stateTitle}>{t('device.notLinked')}</Text>
             <View style={styles.stateBtn}>
-              <AppButton title={t('device.goToAccount')} variant="confirm" onPress={() => router.push('/profile/cuenta' as any)} />
+              <AppButton title={t('device.goToAccount')} variant="confirm" onPress={() => router.push('/profile/account' as any)} />
             </View>
           </View>
         ) : events.length === 0 ? (

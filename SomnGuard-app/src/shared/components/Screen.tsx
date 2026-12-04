@@ -11,7 +11,7 @@ type Props = PropsWithChildren<{
   scrollRef?: RefObject<ScrollView | null>;
 }>;
 
-// En iOS el evento llega antes de animar el teclado; en Android solo hay 'keyboardDidShow'.
+// On iOS the event arrives before the keyboard animates; on Android only keyboardDidShow does.
 const KEYBOARD_EVENT = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
 // Separación entre el campo enfocado y el borde superior del teclado.
 const FOCUS_MARGIN = 16;
@@ -28,7 +28,7 @@ export function Screen({ children, keyboard = false, centered = false, contentSt
   /**
    * Sube el scroll lo justo para que el campo enfocado quede visible
    * sobre el teclado. Usa coordenadas absolutas de ventana, así que
-   * funciona igual en cualquier dispositivo.
+   * works the same on any device.
    */
   const scrollFocusedInputIntoView = useCallback((keyboardTopY: number) => {
     const scroll = scrollRef.current;

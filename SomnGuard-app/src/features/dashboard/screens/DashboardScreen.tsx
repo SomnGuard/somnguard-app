@@ -24,7 +24,7 @@ export default function DashboardScreen() {
       router.push('/(tabs)/monitoring' as any);
       return;
     }
-    // Verificar vínculo contra la API (GET /devices), no solo cache local
+    // Verify the API device association (GET /devices), not just the local cache
     try {
       setIsCheckingDevice(true);
       const list = await profileService.fetchDevices();
@@ -34,7 +34,7 @@ export default function DashboardScreen() {
       }
       router.push('/(tabs)/monitoring' as any);
     } catch {
-      // Sin conexión: usar último estado conocido
+      // Offline: use the last known state
       if (!profileService.hasLinkedDevice()) {
         setShowNoDevice(true);
         return;
@@ -62,7 +62,7 @@ export default function DashboardScreen() {
         onRequestClose={() => setShowNoDevice(false)}
         buttons={[
           { text: t('common.cancel'), style: 'cancel', onPress: () => setShowNoDevice(false) },
-          { text: t('dashboard.linkDevice'), onPress: () => { setShowNoDevice(false); router.push('/(tabs)/profile/cuenta' as any); } },
+          { text: t('dashboard.linkDevice'), onPress: () => { setShowNoDevice(false); router.push('/(tabs)/profile/account' as any); } },
         ]}
       />
     </Screen>

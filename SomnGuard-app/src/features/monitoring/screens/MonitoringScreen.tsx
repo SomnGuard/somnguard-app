@@ -105,8 +105,8 @@ export default function MonitoringScreen() {
 
   useEffect(() => {
     if (!session || hasVideo) return;
-    // ICE en móvil tarda: el fallo real visto en LiveKit es ~15s (requests sin
-    // respuesta y SIGNAL_SOURCE_CLOSE). Sin transporte se cae al relay a los
+    // ICE on mobile is slow: the actual LiveKit failure takes about 15s (requests receive no
+    // response and SIGNAL_SOURCE_CLOSE). Without a transport, it falls back to the relay
     // 15s; con transporte conectado se espera al Pi (poll 10s + publicar).
     const timer = setTimeout(() => {
       setVideoTimedOut(true);
@@ -343,7 +343,7 @@ export default function MonitoringScreen() {
         onRequestClose={() => setShowNoDevice(false)}
         buttons={[
           { text: t('common.cancel'), style: 'cancel', onPress: () => setShowNoDevice(false) },
-          { text: t('dashboard.linkDevice'), onPress: () => { setShowNoDevice(false); router.push('/(tabs)/profile/cuenta' as any); } },
+          { text: t('dashboard.linkDevice'), onPress: () => { setShowNoDevice(false); router.push('/(tabs)/profile/account' as any); } },
         ]}
       />
     </Screen>

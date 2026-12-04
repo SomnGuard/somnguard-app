@@ -64,7 +64,7 @@ function isNetworkErrorMessage(msg: string): boolean {
 }
 
 function sanitizeErrorMessage(message: string): string {
-  // Nunca exponer URL, IP o path :8080 al usuario
+  // Never expose the URL, IP, or :8080 path to the user
   if (!message) return SERVER_ERROR_MESSAGE;
   if (isNetworkErrorMessage(message) || message.includes('://') || message.includes(':8080') || message.includes(API_BASE_URL) || message.includes('/api/v1/')) {
     return CONNECTION_ERROR_MESSAGE;
@@ -106,7 +106,7 @@ async function apiFetchInternal<T>(path: string, options: RequestInit, isRetry: 
     res = await fetchWithTimeout(`${API_BASE_URL}${path}`, { ...options, headers });
   } catch (err) {
     const raw = err instanceof Error ? err.message : String(err);
-    // Abort por timeout también es error de conexión
+    // A timeout abort is also a connection error
     if (raw.toLowerCase().includes('abort') || (err as Error).name === 'AbortError') {
       throw new ApiError(0, CONNECTION_ERROR_MESSAGE);
     }

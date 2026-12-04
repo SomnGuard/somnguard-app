@@ -55,7 +55,7 @@ function normalizeDevice(raw: any): DeviceResponse {
 }
 
 export const devicesApi = {
-  // GET /api/v1/devices - lista dispositivos (el backend filtra por usuario autenticado)
+  // GET /api/v1/devices - list devices (the backend filters by the authenticated user)
   async listMyDevices(): Promise<DeviceResponse[]> {
     const raw = await apiFetch<any>('/api/v1/devices?page=1&page_size=20', { method: 'GET' });
     const list = Array.isArray(raw) ? raw : (raw?.data ?? []);

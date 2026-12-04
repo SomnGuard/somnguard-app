@@ -220,7 +220,7 @@ export const eventsApi = {
   },
 
   // Página con metadatos (para paginación numerada exacta).
-  // Respuesta backend (SNAKE_CASE): { data, pagination: { page, page_size, total_items, total_pages } }.
+  // Backend response (SNAKE_CASE): { data, pagination: { page, page_size, total_items, total_pages } }.
   // Se normaliza a camelCase en el retorno de esta función.
   async listEventsPage({ deviceId, from, to, page = 1, pageSize = 10, severity, eventTypeId }: ListEventsParams): Promise<EventsPage> {
     const safePage = Number.isInteger(page) && (page as number) > 0 ? (page as number) : 1;
@@ -264,7 +264,7 @@ export const eventsApi = {
   // Flujo backend: sub JWT -> EventRepository (404) -> DeviceAssignment activo (403 si no es suyo)
   // -> EvidenceRepository.findByEventId (404 si has_evidence=false) -> is_active=false -> 404
   // -> minio_key oficial -> MinIO -> bytes. Sin userId/deviceId/minioKey por parámetro.
-  // Errores: 401 sin JWT, 403 ajeno, 404 evento/evidencia/inactiva, 502 MinIO faltante.
+  // Errors: 401 without JWT, 403 for another user’s data, 404 event/evidence/inactive, 502 MinIO unavailable.
   async fetchEvidenceDataUrl(eventId: string): Promise<string> {
     if (!eventId) throw evidenceErrorFor(404);
     let res = await fetchEvidenceOnce(eventId);
@@ -275,7 +275,7 @@ export const eventsApi = {
     }
     if (!res.ok) throw evidenceErrorFor(res.status);
     const contentType = res.headers.get('content-type') ?? '';
-    // Si el servidor devolvió JSON con error pero con 200, tratarlo como fallo genérico
+    // If the server returned error JSON with status 200, treat it as a generic failure
     if (contentType.includes('application/json')) throw evidenceErrorFor(502);
     let blob: Blob;
     try {
