@@ -5,7 +5,7 @@ import { devicesApi, type DeviceResponse } from '@/shared/api/devicesApi';
 import { ApiError } from '@/shared/api/client';
 import { saveAppPreferences } from '@/shared/preferences/storage';
 
-// Dispositivos vinculados del usuario (GET /api/v1/devices)
+// Devices linked to the user (GET /api/v1/devices)
 let linkedDevices: DeviceResponse[] = [];
 
 function mapDeviceToInfo(device: DeviceResponse): DeviceInfo {
@@ -37,7 +37,7 @@ type CachedProfile = {
 
 const emptyProfile: CachedProfile = { firstName: '', lastName: '', name: '', email: '', phone: '' };
 
-// Cache en memoria sincronizado con la API (sin datos mock)
+// In-memory cache synchronized with the API (no mock data)
 let currentProfile: CachedProfile = { ...emptyProfile };
 
 function mapUserMeToAccountForm(user: UserMeResponse): AccountForm {
@@ -165,7 +165,7 @@ export const profileService = {
     return linkedDevices.length > 0;
   },
 
-  // POST /api/v1/devices/claim { claimCode } - vincula y refresca lista
+  // POST /api/v1/devices/claim { claimCode } - link and refresh the list
   async linkDevice(code: string): Promise<DeviceInfo> {
     const claimCode = code.trim();
     if (!claimCode) throw new Error(i18n.t('account.errors.invalidDeviceCode'));
@@ -180,7 +180,7 @@ export const profileService = {
     }
   },
 
-  // POST /api/v1/devices/{id}/unassign - desvincula y refresca lista
+  // POST /api/v1/devices/{id}/unassign - unlink and refresh the list
   async unlinkDevice(): Promise<void> {
     const first = linkedDevices[0];
     if (!first) {

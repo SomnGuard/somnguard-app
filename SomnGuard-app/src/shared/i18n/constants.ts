@@ -1,5 +1,5 @@
 // Textos que NO se traducen.
-// Ajusta aqui nombres de marca, codigos de prueba, unidades tecnicas o etiquetas
+// Adjust brand names, test codes, technical units, or labels here
 // que deben quedarse iguales en todos los idiomas por requisito del proyecto.
 export const STATIC_COPY = {
   appName: 'SOMNGUARD',

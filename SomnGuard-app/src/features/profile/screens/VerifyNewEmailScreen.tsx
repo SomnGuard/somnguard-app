@@ -45,7 +45,7 @@ export default function VerifyNewEmailScreen() {
 
   async function handleSuccessClose() {
     setShowSuccess(false);
-    // Cerrar sesión y limpiar auth como indica flujo final
+    // Sign out and clear auth as required by the final flow
     try {
       const { clearTokens } = await import('@/shared/api/client');
       clearTokens();

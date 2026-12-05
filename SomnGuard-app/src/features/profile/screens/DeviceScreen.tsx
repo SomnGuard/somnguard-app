@@ -86,7 +86,7 @@ export default function DeviceScreen() {
             <Text style={styles.emptyTitle}>{t('device.notLinked')}</Text>
             <Text style={styles.mutedTextCenter}>{t('device.noDeviceHint')}</Text>
             <View style={styles.buttonWrap}>
-              <AppButton title={t('device.goToAccount')} variant="confirm" onPress={() => router.push('/profile/cuenta' as any)} />
+              <AppButton title={t('device.goToAccount')} variant="confirm" onPress={() => router.push('/profile/account' as any)} />
             </View>
           </View>
         ) : (

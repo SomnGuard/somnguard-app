@@ -50,7 +50,7 @@ export const isValidName = (value: string): boolean =>
 export const onlyNameChars = (value: string): string =>
   value.replace(new RegExp(`[^${NAME_CHARS} ]`, 'g'), '');
 
-// Contraseña segura: min 8, mayúscula, minúscula, número, símbolo, sin espacios
+// Secure password: min 8 chars, uppercase, lowercase, number, symbol, no spaces
 export const hasUppercase = (v: string) => /[A-Z]/.test(v);
 export const hasLowercase = (v: string) => /[a-z]/.test(v);
 export const hasNumber = (v: string) => /\d/.test(v);

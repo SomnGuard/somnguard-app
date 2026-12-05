@@ -16,13 +16,13 @@ type MenuItem = {
 };
 
 const menuItems: MenuItem[] = [
-  { labelKey: 'profile.menu.account', route: 'cuenta', icon: 'person' },
-  { labelKey: 'profile.menu.device', route: 'dispositivo', icon: 'hardware-chip-outline' },
-  { labelKey: 'profile.menu.security', route: 'seguridad', icon: 'shield-outline' },
-  { labelKey: 'profile.menu.preferences', route: 'preferencias', icon: 'options-outline' },
-  { labelKey: 'profile.menu.notifications', route: 'notificaciones', icon: 'notifications' },
-  { labelKey: 'profile.menu.privacy', route: 'privacidad-de-datos', icon: 'id-card-outline' },
-  { labelKey: 'profile.menu.support', route: 'soporte', icon: 'help-buoy-outline' },
+  { labelKey: 'profile.menu.account', route: 'account', icon: 'person' },
+  { labelKey: 'profile.menu.device', route: 'device', icon: 'hardware-chip-outline' },
+  { labelKey: 'profile.menu.security', route: 'security', icon: 'shield-outline' },
+  { labelKey: 'profile.menu.preferences', route: 'preferences', icon: 'options-outline' },
+  { labelKey: 'profile.menu.notifications', route: 'notifications', icon: 'notifications' },
+  { labelKey: 'profile.menu.privacy', route: 'privacy', icon: 'id-card-outline' },
+  { labelKey: 'profile.menu.support', route: 'support', icon: 'help-buoy-outline' },
 ];
 
 export default function ProfileScreen() {
